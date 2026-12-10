@@ -81,21 +81,24 @@ def ki():
             f'<p class="lede">Ich beschäftige mich mit KI von zwei Seiten. Ich nutze sie täglich zum Bauen und Arbeiten, und ich habe untersucht, wo sie Menschen in die Irre führen kann.</p>'
             f'<div class="kgrid">{cols}</div></section>')
 
-def way(title, items):
+def way(title, items, extra=None):
     li = []
     for d, h, org, ps, bullets in items:
         body = ''
         if ps:
             body = ('<ul>' + ''.join(f'<li>{p}</li>' for p in ps) + '</ul>') if bullets else ''.join(f'<p>{p}</p>' for p in ps)
+        if extra and h in extra:
+            body += extra[h]
         li.append(f'<li data-in><time>{d}</time><div><h4>{h}</h4><p class="org">{org}</p>{body}</div></li>')
     return f'<div class="way"><h3>{title}</h3><ol>{"".join(li)}</ol></div>'
 
+GRAD = {EDU[0][1]: (f'<figure class="grad">{img("absolvent3", "Daniel Kufs-Anschau bei der Zeugnisübergabe der Hochschule Fresenius, mit Talar, Hut und Urkunde, neben ihm eine Person, deren Gesicht unkenntlich gemacht ist")}'
+                    '<figcaption class="cap">Zeugnisübergabe 2026</figcaption></figure>')}
+
 def werdegang():
     return (f'<section id="werdegang"><h2 class="h2">Werdegang</h2>'
-            f'<div class="ways">{way("Karriereweg", JOBS)}{way("Bildungsweg", EDU)}</div>'
-            f'<div class="docs one"><figure class="grad">{img("absolvent3", "Daniel Kufs-Anschau bei der Zeugnisübergabe der Hochschule Fresenius, mit Talar, Hut und Urkunde, neben ihm eine Person, deren Gesicht unkenntlich gemacht ist")}'
-            f'<figcaption class="cap">Zeugnisübergabe, Hochschule Fresenius, 2026</figcaption></figure>'
-            f'</div></section>\n')
+            f'<div class="ways">{way("Karriereweg", JOBS)}{way("Bildungsweg", EDU, GRAD)}</div>'
+            f'</section>\n')
 
 def facts(p):
     return ''.join(f'<li>{k}{(": <b>" + v + "</b>") if v else ""}</li>' for k, v in p['facts'])
