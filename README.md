@@ -24,10 +24,6 @@ Hinweis impeccable: lädt beim ersten Aufruf ein Hilfsprogramm von den offiziell
 - `site/` ist die fertige Website. Genau dieser Ordner wird veröffentlicht. Die Startseite ist `index.html`, dazu kommen Impressum, Datenschutz, Bilder, lokale Schriften, die beiden PDFs und die Vorschau der Kundenseite (`yc/`).
 - `quelle/` enthält die Python-Skripte, mit denen die Seite erzeugt wird. Cloudflare liest diesen Ordner nicht.
 
-## Veröffentlichung über Cloudflare Pages
+## Veröffentlichung über Cloudflare
 
-Cloudflare Pages ist mit diesem Repo verbunden. Jeder Push auf `main` geht automatisch live.
-
-- Framework preset: None
-- Build command: leer
-- Build output directory: `site`
+Der Cloudflare-Worker `daniel-kufs-anschau` ist mit diesem Repo verbunden (Workers Builds). Jeder Push auf `main` geht automatisch live. Die Einstellungen stehen in `wrangler.jsonc`: Der Worker hat kein eigenes Skript und liefert nur die Dateien aus `site/` aus.
