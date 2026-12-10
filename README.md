@@ -18,3 +18,16 @@ Auswahl nach skills.sh-Trending (Woche bis 04.12.2026), Sicherheitsprüfungen un
 Bewusst nicht enthalten: taste-skill (Sicherheitsprüfung "Fail" bei Gen Agent Trust Hub), ui-ux-pro-max (eher Durchschnitt), Stil-Pakete mit fertigen Looks.
 
 Hinweis impeccable: lädt beim ersten Aufruf ein Hilfsprogramm von den offiziellen GitHub-Releases (per Prüfsumme abgesichert). Ohne das Programm läuft der Skill im eingeschränkten Modus weiter.
+
+## Aufbau
+
+- `site/` ist die fertige Website. Genau dieser Ordner wird veröffentlicht. Die Startseite ist `index.html`, dazu kommen Impressum, Datenschutz, Bilder, lokale Schriften, die beiden PDFs und die Vorschau der Kundenseite (`yc/`).
+- `quelle/` enthält die Python-Skripte, mit denen die Seite erzeugt wird. Cloudflare liest diesen Ordner nicht.
+
+## Veröffentlichung über Cloudflare Pages
+
+Cloudflare Pages ist mit diesem Repo verbunden. Jeder Push auf `main` geht automatisch live.
+
+- Framework preset: None
+- Build command: leer
+- Build output directory: `site`
