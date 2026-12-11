@@ -34,12 +34,20 @@ def hero():
             f'<div class="htx"><h1>{INTRO}</h1><div class="hid"><ul class="meta">{meta}</ul><p class="seekl">{SEEK_LINE}</p></div></div>'
             f'</div><div class="hact">{cta("cta hcta")}</div>{infobtn("Wofür ist diese Seite?", "ibtn corner")}<a class="cue" href="#ueber">Weiter nach unten</a></header>')
 
+SHARE_IC = '<svg class="shic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V3.2M6.6 6.4 10 3l3.4 3.4M6.5 9H5.2c-.7 0-1.2.5-1.2 1.2v5.6c0 .7.5 1.2 1.2 1.2h9.6c.7 0 1.2-.5 1.2-1.2v-5.6c0-.7-.5-1.2-1.2-1.2h-1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def sharebtn(cls='shbtn', label='Website teilen'):
+    return (f'<div class="share"><button type="button" class="{cls}" data-share aria-expanded="false" aria-haspopup="true">{SHARE_IC}<span class="sl">{label}</span></button>'
+            '<div class="shmenu" role="menu" hidden><button type="button" role="menuitem" data-copy>Link kopieren</button>'
+            '<a role="menuitem" data-wa href="https://wa.me/?text=https%3A%2F%2Fkufs-anschau.de" target="_blank" rel="noopener">Per WhatsApp teilen</a>'
+            '<a role="menuitem" href="mailto:?subject=Daniel%20Kufs-Anschau&amp;body=https%3A%2F%2Fkufs-anschau.de">Per E-Mail teilen</a></div></div>')
+
 def side():
     return (f'<aside class="side" aria-label="Person, Navigation und Downloads"><div class="sin">'
             f'<figure class="sslot slot" aria-hidden="true"><img src="img/portrait.webp" width="1000" height="1000" alt=""></figure>'
             f'<p class="snm">{NAME}</p><p class="srl">{META[1]}</p>'
             f'<nav class="tabs" aria-label="Abschnitte"><ul>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in TABS) + '</ul></nav>'
-            f'<div class="sbot">{contacts()}{cta()}{infobtn("Über diese Seite", "ibtn small")}</div></div></aside>')
+            f'<div class="sbot">{contacts()}{cta()}<div class="srow">{sharebtn()}{infobtn("Über diese Seite", "ibtn small")}</div></div></div></aside>')
 
 def mtabs():
     return ('<nav class="mtabs" aria-label="Abschnitte"><span class="mslot slot" aria-hidden="true"><img src="img/portrait.webp" width="1000" height="1000" alt=""></span>'
@@ -154,6 +162,7 @@ def contact(v):
 def mbar():
     return ('<nav class="mbar" aria-label="Unterlagen herunterladen"><a class="dl pri" href="downloads/Portfolio_Daniel_Kufs-Anschau.pdf" download>Portfolio</a>'
             '<a class="dl" href="downloads/Lebenslauf_Daniel_Kufs-Anschau.pdf" download>Lebenslauf</a>'
+            + sharebtn('shbtn mi', 'Teilen') +
             '<button type="button" class="ibtn mi" data-info aria-expanded="false" aria-controls="infopop" aria-label="Wofür ist diese Seite?"><span class="ic" aria-hidden="true">i</span></button></nav>')
 
 def page(v):
@@ -164,6 +173,16 @@ def page(v):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daniel Kufs-Anschau</title>
 <meta name="description" content="Daniel Kufs-Anschau, M.Sc. Digitales Management &amp; Leadership. Wer ich bin, wie ich arbeite, was ich suche, mit Lebenslauf und Portfolio als PDF.">
+<link rel="canonical" href="https://kufs-anschau.de/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kufs-anschau.de/">
+<meta property="og:title" content="Daniel Kufs-Anschau">
+<meta property="og:description" content="M.Sc. Digitales Management &amp; Leadership. Wer ich bin, wie ich arbeite und was ich suche.">
+<meta property="og:image" content="https://kufs-anschau.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts-{v["n"]}.css">
 <link rel="stylesheet" href="base.css">
