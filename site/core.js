@@ -229,4 +229,23 @@ let raf=0;
 const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;navTick();ringTick();flyTick()})};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 navTick();ringTick();flyTick();
+/* Website teilen: auf dem Handy das Teilen-Menü des Systems, sonst ein kleines Menü */
+const SHARE_URL='https://kufs-anschau.de';
+function closeShare(back){$$('.shmenu').forEach(m=>{if(!m.hidden){m.hidden=true;const b=m.parentNode.querySelector('[data-share]');b.setAttribute('aria-expanded','false');if(back)b.focus()}})}
+async function copyLink(){
+  try{await navigator.clipboard.writeText(SHARE_URL)}catch(e){const t=document.createElement('textarea');t.value=SHARE_URL;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}
+  toast('Link kopiert: kufs-anschau.de');
+}
+$$('[data-share]').forEach(b=>b.addEventListener('click',async e=>{
+  e.stopPropagation();
+  const touch=matchMedia('(pointer:coarse)').matches;
+  if(touch&&navigator.share){try{await navigator.share({title:'Daniel Kufs-Anschau',url:SHARE_URL});return}catch(x){if(x&&x.name==='AbortError')return}}
+  const m=b.parentNode.querySelector('.shmenu'),open=m.hidden;closeShare(false);
+  if(open){m.hidden=false;b.setAttribute('aria-expanded','true');const f=m.querySelector('[role=menuitem]');f&&f.focus()}
+}));
+$$('[data-copy]').forEach(x=>x.addEventListener('click',e=>{copyLink();closeShare(e.detail===0)}));
+$$('.shmenu a').forEach(x=>x.addEventListener('click',()=>closeShare(false)));
+document.addEventListener('click',e=>{if(!e.target.closest('.share'))closeShare(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShare(true)});
+$$('.shmenu').forEach(m=>m.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const it=[...m.querySelectorAll('[role=menuitem]')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}));
 }
