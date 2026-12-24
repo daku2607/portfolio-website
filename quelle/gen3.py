@@ -16,9 +16,10 @@ def img(k, alt='', extra='', lazy=True, cls=''):
 
 TABS = [("ueber", "Über mich"), ("ausmacht", "Was mich ausmacht"), ("ki", "KI"), ("werdegang", "Werdegang"), ("projekte", "Projekte")]
 
-def cta(cls='cta'):
+def cta(cls='cta', contact=False):
     return (f'<div class="{cls}"><a class="dl pri" href="downloads/Portfolio_Daniel_Kufs-Anschau.pdf" download>Portfolio herunterladen<small>Kurzanschreiben, Lebenslauf, Zeugnisse</small></a>'
-            '<a class="dl" href="downloads/Lebenslauf_Daniel_Kufs-Anschau.pdf" download>Lebenslauf herunterladen<small>PDF, 1 Seite</small></a></div>')
+            '<a class="dl" href="downloads/Lebenslauf_Daniel_Kufs-Anschau.pdf" download>Lebenslauf herunterladen<small>PDF, 1 Seite</small></a>'
+            + ('<a class="dl ctb" href="#kontakt">Kontakt aufnehmen<small>E-Mail und LinkedIn</small></a>' if contact else '') + '</div>')
 
 def infobtn(label='Wofür ist diese Seite?', cls='ibtn'):
     return f'<button type="button" class="{cls}" data-info aria-expanded="false" aria-controls="infopop"><span class="ic" aria-hidden="true">i</span><span class="il">{label}</span></button>'
@@ -30,9 +31,9 @@ def contacts():
 def hero():
     meta = f'<li class="nm">{NAME}</li>' + ''.join(f'<li>{m}</li>' for m in META)
     return (f'<header class="hero" id="top"><div class="hin">'
-            f'<figure class="hslot slot"><img src="img/portrait.webp" width="1000" height="1000" alt="Porträt von Daniel Kufs-Anschau" fetchpriority="high"></figure>'
+            f'<figure class="hslot slot"><img src="img/portrait.webp" width="760" height="760" alt="Porträt von Daniel Kufs-Anschau" fetchpriority="high"></figure>'
             f'<div class="htx"><h1>{INTRO}</h1><div class="hid"><ul class="meta">{meta}</ul><p class="seekl">{SEEK_LINE}</p></div></div>'
-            f'</div><div class="hact">{cta("cta hcta")}</div>{infobtn("Wofür ist diese Seite?", "ibtn corner")}<a class="cue" href="#ueber">Weiter nach unten</a></header>')
+            f'</div><div class="hact">{cta("cta hcta", contact=True)}</div>{infobtn("Wofür ist diese Seite?", "ibtn corner")}<a class="cue" href="#ueber">Weiter nach unten</a></header>')
 
 SHARE_IC = '<svg class="shic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V3.2M6.6 6.4 10 3l3.4 3.4M6.5 9H5.2c-.7 0-1.2.5-1.2 1.2v5.6c0 .7.5 1.2 1.2 1.2h9.6c.7 0 1.2-.5 1.2-1.2v-5.6c0-.7-.5-1.2-1.2-1.2h-1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -44,13 +45,13 @@ def sharebtn(cls='shbtn', label='Website teilen'):
 
 def side():
     return (f'<aside class="side" aria-label="Person, Navigation und Downloads"><div class="sin">'
-            f'<figure class="sslot slot" aria-hidden="true"><img src="img/portrait.webp" width="1000" height="1000" alt=""></figure>'
+            f'<figure class="sslot slot" aria-hidden="true"><img src="img/portrait.webp" width="760" height="760" alt=""></figure>'
             f'<p class="snm">{NAME}</p><p class="srl">{META[1]}</p>'
             f'<nav class="tabs" aria-label="Abschnitte"><ul>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in TABS) + '</ul></nav>'
             f'<div class="sbot">{contacts()}{cta()}<div class="srow">{sharebtn()}{infobtn("Über diese Seite", "ibtn small")}</div></div></div></aside>')
 
 def mtabs():
-    return ('<nav class="mtabs" aria-label="Abschnitte"><span class="mslot slot" aria-hidden="true"><img src="img/portrait.webp" width="1000" height="1000" alt=""></span>'
+    return ('<nav class="mtabs" aria-label="Abschnitte"><span class="mslot slot" aria-hidden="true"><img src="img/portrait.webp" width="760" height="760" alt=""></span>'
             + ''.join(f'<a href="#{i}">{t}</a>' for i, t in TABS) + '<span class="tcta"><a class="dl pri" href="downloads/Portfolio_Daniel_Kufs-Anschau.pdf" download>Portfolio</a><a class="dl" href="downloads/Lebenslauf_Daniel_Kufs-Anschau.pdf" download>Lebenslauf</a></span></nav>')
 
 def about():
